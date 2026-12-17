@@ -1,0 +1,29 @@
+name: Build release
+
+# The package itself is distributed by MELPA, which builds it from this
+# repository; this workflow just makes the GitHub release.
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Make release
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the tag matches the package version
+        run: |
+          version=$(grep -m1 '^;; Version' ursa-ts-mode.el | grep -o '[0-9.]\+')
+          test "$TAG" = "v$version" || { echo "Tag $TAG does not match version $version in ursa-ts-mode.el"; exit 1; }
+      - name: Make the release
+        run: gh release create "$TAG" --title "Release $TAG" ursa-ts-mode.el
