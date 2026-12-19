@@ -83,6 +83,9 @@
      ((parent-is "block") parent-bol ursa-ts-mode-indent-offset)
      ((parent-is "list") parent-bol ursa-ts-mode-indent-offset)
      ((parent-is "object") parent-bol ursa-ts-mode-indent-offset)
+     ((parent-is "struct_decl") parent-bol ursa-ts-mode-indent-offset)
+     ((parent-is "trait_decl") parent-bol ursa-ts-mode-indent-offset)
+     ((parent-is "impl") parent-bol ursa-ts-mode-indent-offset)
      ((parent-is "map") parent-bol ursa-ts-mode-indent-offset))))
 
 (defvar ursa-ts-mode--font-lock-settings
@@ -98,11 +101,20 @@
    '((["[" "]" "{" "}"]) @font-lock-bracket-face)
    :language 'ursa
    :feature 'keyword
-   '((["and" "asm" "await" "break" (continue) "else" "for" "fn" "gen" "if" "in" "launch" "let" "loop" "not" "or" "return" "use" "var" "yield"])
+   '((["and" "asm" "await" "break" (continue) "else" "for" "fn" "gen" "if" "impl" "in" "launch" "let" "loop" "not" "or" "pub" "return" "struct" "trait" "use" "var" "yield"])
      @font-lock-keyword-face)
    :language 'ursa
    :feature 'function-name
    '((call function: (identifier) @font-lock-function-name-face))
+   :language 'ursa
+   :feature 'function-name
+   '((method_decl name: (identifier) @font-lock-function-name-face)
+     (method name: (identifier) @font-lock-function-name-face))
+   :language 'ursa
+   :feature 'type
+   '((struct_decl name: (identifier) @font-lock-type-face)
+     (trait_decl name: (identifier) @font-lock-type-face)
+     (named_type (identifier) @font-lock-type-face))
    :language 'ursa
    :feature 'constant
    '([(null) (bool)] @font-lock-constant-face)
@@ -175,7 +187,7 @@ Return nil if there is no name or if NODE is not a defun node."
   ;; Font-lock.
   (setq-local treesit-font-lock-settings ursa-ts-mode--font-lock-settings)
   (setq-local treesit-font-lock-feature-list
-              '((comment constant variable number pair string function-name keyword)
+              '((comment constant variable number pair string function-name keyword type)
                 (error)
                 (bracket delimiter)))
 
