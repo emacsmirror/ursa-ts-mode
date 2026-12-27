@@ -101,7 +101,7 @@
    '((["[" "]" "{" "}"]) @font-lock-bracket-face)
    :language 'ursa
    :feature 'keyword
-   '((["and" "asm" "await" "break" (continue) "else" "enum" "for" "fn" "gen" "if" "impl" "in" "is" "launch" "let" "loop" "match" "not" "or" "pub" "return" "struct" "trait" "use" "var" "yield"])
+   '((["and" "asm" "await" "break" (continue) "else" "enum" "for" "fn" "gen" "if" "impl" "in" "is" "launch" "let" "loop" "match" "not" "or" "pub" "return" "struct" "trait" "typealias" "use" "var" "yield"])
      @font-lock-keyword-face)
    :language 'ursa
    :feature 'function-name
@@ -115,6 +115,7 @@
    '((struct_decl name: (identifier) @font-lock-type-face)
      (trait_decl name: (identifier) @font-lock-type-face)
      (enum_decl name: (identifier) @font-lock-type-face)
+     (type_alias name: (identifier) @font-lock-type-face)
      (named_type (identifier) @font-lock-type-face))
    :language 'ursa
    :feature 'constant
